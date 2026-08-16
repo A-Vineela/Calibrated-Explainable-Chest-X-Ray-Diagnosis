@@ -1,0 +1,12 @@
+{
+  "clean_accuracy": 0.9559055118110236,
+  "clean_macro_f1": 0.9629448387736134,
+  "clean_macro_auroc": 0.9957225786068522,
+  "ece_before_calibration": 0.017685917906873787,
+  "ece_after_calibration": 0.011560834336468569,
+  "temperature": 1.3846532106399536,
+  "mean_wild_ood_accuracy": 0.6881889763779527,
+  "robustness_gap": 0.26771653543307083,
+  "total_test_errors": 140,
+  "test_set_size": 3175
+}

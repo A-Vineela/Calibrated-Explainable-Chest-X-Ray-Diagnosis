@@ -1,0 +1,9 @@
+rank,filepath,true_label,predicted_label,confidence
+1,/content/data/COVID-19_Radiography_Dataset/Normal/images/Normal-6302.png,Normal,Lung_Opacity,0.9998544454574585
+2,/content/data/COVID-19_Radiography_Dataset/Normal/images/Normal-832.png,Normal,Viral Pneumonia,0.9979242086410522
+3,/content/data/COVID-19_Radiography_Dataset/Lung_Opacity/images/Lung_Opacity-2536.png,Lung_Opacity,Normal,0.9970083832740784
+4,/content/data/COVID-19_Radiography_Dataset/Lung_Opacity/images/Lung_Opacity-2764.png,Lung_Opacity,Normal,0.9962424039840698
+5,/content/data/COVID-19_Radiography_Dataset/Lung_Opacity/images/Lung_Opacity-3249.png,Lung_Opacity,COVID,0.9954062700271606
+6,/content/data/COVID-19_Radiography_Dataset/Normal/images/Normal-3261.png,Normal,Lung_Opacity,0.9952232241630554
+7,/content/data/COVID-19_Radiography_Dataset/Lung_Opacity/images/Lung_Opacity-397.png,Lung_Opacity,Normal,0.9949561953544617
+8,/content/data/COVID-19_Radiography_Dataset/Lung_Opacity/images/Lung_Opacity-1908.png,Lung_Opacity,Normal,0.9941114783287048
