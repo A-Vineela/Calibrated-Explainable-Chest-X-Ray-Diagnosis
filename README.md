@@ -1,7 +1,7 @@
 # Calibrated & Explainable Chest X-Ray Diagnosis
 
 Multi-class chest X-ray classification (COVID-19 / Viral Pneumonia / Lung Opacity / Normal) evaluated the way a
-clinical deployment review would evaluate it — not just clean-test accuracy, but **calibration**, **explainability**,
+clinical deployment review would evaluate it , not just clean-test accuracy, but **calibration**, **explainability**,
 and **robustness to imaging-quality shifts**.
 
 ## Why
@@ -55,29 +55,28 @@ Evaluated on a held-out test set of 3,175 images (140 misclassified).
 
 - **Clean performance is strong and well-calibrated.** 95.59% accuracy / 96.29% macro-F1 / 99.57% macro-AUROC on
   held-out test data, with low baseline miscalibration (1.77% ECE) that temperature scaling reduced further to
-  1.16% — the model's confidence scores are close to trustworthy out of the box, and cheaply improvable with a
+  1.16% , the model's confidence scores are close to trustworthy out of the box, and cheaply improvable with a
   single learned scalar.
 - **The headline number hides a large robustness problem.** Mean accuracy collapses to 68.82% under the
-  corruption benchmark — a **26.77-point gap** from clean performance. A model that looks deployment-ready on a
+  corruption benchmark , a **26.77-point gap** from clean performance. A model that looks deployment-ready on a
   standard test split is materially less reliable under routine imaging variation, which is exactly the failure
   mode a single clean-accuracy number hides.
-- **Not all corruptions are equally dangerous — sensor-noise-like and resolution shifts are the failure mode
+- **Not all corruptions are equally dangerous - sensor-noise-like and resolution shifts are the failure mode
   that matters.** Gaussian noise causes a near-total collapse from 86.3% (mild) to 19.3% (moderate) to 17.1%
-  (severe) — accuracy is already gone by the *second* severity level, not a gradual decline. Low resolution shows
-  the same cliff at severity 3 (87.1% → 55.3% → 19.4%). Blur degrades more gradually but still ends low (93.6% →
-  70.0% → 38.0%). By contrast, brightness and contrast shifts are handled well even at the most severe setting
-  (95.4% → 91.7% → 79.9% and 95.8% → 95.1% → 91.6% respectively) — the model has effectively learned
+  (severe) - accuracy is already gone by the *second* severity level, not a gradual decline. Low resolution shows
+  the same cliff at severity 3 (87.1% -> 55.3% -> 19.4%). Blur degrades more gradually but still ends low (93.6% ->
+  70.0% -> 38.0%). By contrast, brightness and contrast shifts are handled well even at the most severe setting
+  (95.4% -> 91.7% -> 79.9% and 95.8% -> 95.1% -> 91.6% respectively) - the model has effectively learned
   exposure-invariance but not noise- or resolution-invariance, which tracks with standard training-time
   augmentation (ColorJitter) covering the former but not the latter.
 - **The most confident errors cluster around Normal ↔ Lung_Opacity confusion.** All 8 top misclassifications
   (each with >99.4% predicted confidence) involve Normal, Lung_Opacity, COVID, or Viral Pneumonia being confused
-  pairwise — e.g. a true Normal case predicted Lung_Opacity at 99.99% confidence, and a true Lung_Opacity case
+  pairwise - e.g. a true Normal case predicted Lung_Opacity at 99.99% confidence, and a true Lung_Opacity case
   predicted Normal at 99.70% confidence. These are the cases most worth a second human read in any deployment
   setting, since the model is maximally confident while being wrong.
 - **Grad-CAM shows at least one plausible shortcut-learning case.** In the true-Lung_Opacity / predicted-COVID
-  example, attention is split between a plausible lung region and the scanner marker/text in the image corner —
-  suggesting the model may be partly keying off non-anatomical image artifacts rather than pathology alone, the
-  same failure mode documented in the HAR project's baseline model. Worth a targeted follow-up (e.g. masking
+  example, attention is split between a plausible lung region and the scanner marker/text in the image corner ,
+  suggesting the model may be partly keying off non-anatomical image artifacts rather than pathology alone. Worth a targeted follow-up (e.g. masking
   corner markers at training time) before trusting this class boundary.
 
 ## Repo structure
@@ -101,27 +100,27 @@ Evaluated on a held-out test set of 3,175 images (140 misclassified).
 
 ## How to run
 
-1. Open `Chest_Xray_Calibrated_Explainable_CV.ipynb` in Google Colab (Runtime → GPU → T4).
-2. Get a free Kaggle API token (kaggle.com → Settings → API → Create New Token) and paste it into the
+1. Open `Chest_Xray_Calibrated_Explainable_CV.ipynb` in Google Colab (Runtime -> GPU -> T4).
+2. Get a free Kaggle API token (kaggle.com -> Settings -> API -> Create New Token) and paste it into the
    `KAGGLE_API_TOKEN` line in the setup cell.
 3. Run all cells top to bottom (~25–35 min on a T4 for 12 epochs).
 4. Download the generated PNGs, CSVs, and `results_summary.json`, and commit them alongside the notebook (see
-   `.gitignore` — the raw dataset and the Kaggle token are excluded on purpose).
+   `.gitignore` , the raw dataset and the Kaggle token are excluded on purpose).
 
 ## Model weights
 
-`best_model.pt` (the trained checkpoint, ~30MB) is **not committed to this repo** — GitHub rejects any file over
+`best_model.pt` (the trained checkpoint, ~30MB) is **not committed to this repo** , GitHub rejects any file over
 100MB outright, and even a smaller file like this one is bad practice to store directly in git history. This is
 standard for ML repos; weights are versioned separately from code. Pick one:
 
-- **Retrain it yourself** — run the notebook end-to-end; it reproduces `best_model.pt` in ~25–35 minutes on a free
+- **Retrain it yourself** - run the notebook end-to-end; it reproduces `best_model.pt` in ~25–35 minutes on a free
   Colab T4. This is the path of least setup.
-- **Host it on Hugging Face Hub** — create a free Model repo at huggingface.co, upload `best_model.pt` there, and
+- **Host it on Hugging Face Hub** - create a free Model repo at huggingface.co, upload `best_model.pt` there, and
   link to it from this README. This is the standard place ML practitioners expect to find checkpoints, and it
   keeps `predict.py` usable without rerunning the whole notebook. Optionally have `predict.py` auto-download it
   with `huggingface_hub.hf_hub_download()`.
-- **Attach it as a GitHub Release asset** — Releases allow files up to 2GB, separately from the repo's git
-  history. Repo page → Releases → Create a new release → attach `best_model.pt`.
+- **Attach it as a GitHub Release asset** - Releases allow files up to 2GB, separately from the repo's git
+  history. Repo page -> Releases -> Create a new release -> attach `best_model.pt`.
 
 Whichever you pick, update the line below with the actual link or instructions once decided:
 
@@ -136,14 +135,14 @@ pip install -r requirements.txt
 python predict.py --image path/to/xray.png --gradcam
 ```
 
-`predict.py` is included in this repo regardless of whether the checkpoint is hosted yet — it's part of the
+`predict.py` is included in this repo regardless of whether the checkpoint is hosted yet , it's part of the
 project's engineering surface (CLI inference, Grad-CAM overlay generation, batch support) and is meant to be read
 even before you have weights to run it against.
 
 ## Relation to prior work
 
 This robustness-benchmarking methodology (corruption types × severities, clean-vs-wild accuracy gap) mirrors the
-approach used in my [Human Action Recognition project](../har-action-recognition) — applied here to a medical
+approach used in my [Human Action Recognition project](https://github.com/A-Vineela/HAR-Project) , applied here to a medical
 imaging setting where the stakes of silent failure are higher.
 
 ## References
